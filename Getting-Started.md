@@ -94,3 +94,4 @@ public class TeleportItem extends Item {
     }
 }
 ```
+_The reason there is a `startTimedAction` method inside the `Entity` class is because of [Interface Injections](https://wiki.fabricmc.net/tutorial:interface_injection) they are awesome_
