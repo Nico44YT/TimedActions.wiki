@@ -66,3 +66,16 @@ public class TeleportPlayerAction extends EntityTimedAction<PlayerEntity> {
     }
 }
 ```
+### Registration
+After we have created our `TimedAction` we need to register it for the game to detect it.
+
+```java
+public class ModTimedActions {
+    private static final TimedActionRegistry REGISTRY = TimedActionRegistry.of(ModMain.MOD_ID);
+    public static final Identifier TELEPORT_ACTION = REGISTRY.registerEntityAction("teleport_player", TeleportPlayerAction::new, entity -> entity instanceof PlayerEntity);
+
+    public static void register() {
+
+    }
+}
+```
