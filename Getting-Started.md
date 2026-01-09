@@ -82,7 +82,7 @@ public class ModTimedActions {
 
 Now we could already go into the game and apply the timed action to a player using the /timed_actions command, but let's say we want to play the action when the user uses a certain item.
 
-```public
+```java
 public class TeleportItem extends Item {
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
