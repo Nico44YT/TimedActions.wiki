@@ -1,1 +1,1 @@
-Welcome to the TimedActions wiki!
+[Getting Started](https://github.com/Nico44YT/TimedActions/wiki/Getting-Started)
