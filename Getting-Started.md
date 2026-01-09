@@ -1,0 +1,68 @@
+Timed Actions are like animations, but they do not animate the player model directly.
+Think of it like a status effect the player can have, without the potion effect.
+
+## Creating a Timed Action
+Let's start with creating a timed action for the player entity,
+we want to simply give the player blindness for 10 seconds and after that teleport them to 0, 0.
+This would be easy to implement without a timed action, but would break when the world is reloaded or the player dies/leaves, if there is no custom saving/loading setup, which can get complex rather quickly with the more you have of this sort of things.
+
+```java
+public class TeleportPlayerAction extends EntityTimedAction<PlayerEntity> {
+ public TeleportPlayerAction(Identifier actionIdentifier, Predicate<PlayerEntity> predicate) {
+        super(actionIdentifier, predicate);
+    }
+}
+```
+
+Now we have created a empty `EntityTimedAction` that supports entities that extend the `PlayerEntity` class.
+There are a few mandetory methods we have to inherit from the `EntityTimedAction` class.
+
+```java
+public class TeleportPlayerAction extends EntityTimedAction<PlayerEntity> {
+    public TeleportPlayerAction(Identifier actionIdentifier, Predicate<PlayerEntity> predicate) {
+        super(actionIdentifier, predicate);
+    }
+
+    @Override
+    public void render(PlayerEntity player, float yaw, float tickDelta, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int light) {
+
+    }
+
+    @Override
+    public long getMaxDuration() {
+        return 20 * 10; // Duration of the action in ticks, so 20 ticks * 10 seconds = 200 ticks
+    }
+
+    @Override
+    public void onStart(World world, PlayerEntity player) {
+        // We apply the blindness effect to the player
+        player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS), getMaxDuration(), 0, false, false);
+    }
+
+    @Override
+    public void onPause(World world, PlayerEntity player) {
+
+    }
+
+    @Override
+    public void onResume(World world, PlayerEntity player) {
+
+    }
+
+    @Override
+    public void onStop(World world, PlayerEntity player) {
+        // Now we teleport the player since the timed action ran out
+        player.teleport(0, 0, 0);
+    }
+
+    @Override
+    public void onRestart(World world, PlayerEntity player, TimedAction<PlayerEntity> timedAction) {
+
+    }
+
+    @Override
+    public void onTick(World world, PlayerEntity player) {
+
+    }
+}
+```
